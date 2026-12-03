@@ -1,16 +1,214 @@
-/* Здесь вы напишете основную часть стилей страницы.
-
-Будьте внимательны! Для корректной работы скриптов на этом сайте нужно, чтобы в HTML некоторые классы были названы особым образом:
-✦ like-icon — для svg-иконки анимированного сердца
-✦ card__like-button — для кнопки Like рядом с иконкой
-✦ card__icon-button — для кнопки, оборачивающей иконку
-✦ card__icon-button — для кнопки, оборачивающей иконку
-✦ is-liked — для обозначения состояния лайкнутой иконки в виде сердца
-✦ button__text — для обозначения текстового элемента внутри кнопки
-
-*/
-
+/* === Общие стили === */
 .page {
   min-inline-size: 320px;
   min-block-size: 100dvb;
+  font-family: var(--main-font);
+  font-variation-settings: 'wght' var(--font-weight-normal);
+  background-color: var(--bg-color);
+  background-image: var(--bg-gradient);
+  background-attachment: fixed;
+  background-size: cover;
+  margin: 0;
+  padding-block-start: clamp(5rem, 10vw, 8rem);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+/* === Шапка === */
+.header {
+  width: var(--content-width);
+  margin-block-end: clamp(3rem, 5vw, 6rem);
+}
+
+.header__title {
+  font-family: var(--accent-font);
+  font-size: clamp(2.5rem, 5vw, 4rem);
+  text-align: center;
+  color: #fff;
+  line-height: 1.2;
+  margin: 0;
+}
+
+/* === Сетка карточек === */
+.cards {
+  width: var(--content-width);
+  display: flex;
+  flex-direction: column;
+  gap: clamp(1.5rem, 3vw, 3rem);
+  margin-block-end: clamp(3rem, 5vw, 6rem);
+}
+
+/* === Карточка === */
+.card {
+  background-color: var(--card-bg-color);
+  border: 2px solid var(--text-color);
+  padding: clamp(10px, 2vw, 20px);
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+
+.card__title {
+  font-family: var(--accent-font);
+  font-size: clamp(14px, 2vw, 18px);
+  font-weight: var(--font-weight-normal);
+  margin: 0;
+  line-height: 1.2;
+}
+
+.card__text {
+  font-size: 16px;
+  line-height: 1.4;
+  margin: 0;
+}
+
+/* === Картинка и лейбл === */
+.card__image-wrapper {
+  position: relative;
+  width: 100%;
+  border: 2px solid var(--text-color);
+  overflow: hidden;
+}
+
+.card__image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.card__label {
+  position: absolute;
+  top: 15px;
+  right: 15px;
+  mix-blend-mode: hard-light;
+  opacity: 0.8;
+}
+
+.card__label-text {
+  font-family: var(--accent-font);
+  font-size: 14px;
+  color: transparent; /* Для работы обводки */
+}
+
+/* Фоллбэк для text-stroke */
+@supports not (-webkit-text-stroke: 1px black) {
+  .card__label-text {
+    text-shadow: 1px 1px 0 var(--text-color), -1px -1px 0 var(--text-color), 1px -1px 0 var(--text-color), -1px 1px 0 var(--text-color);
+  }
+}
+
+@supports (-webkit-text-stroke: 1px black) {
+  .card__label-text {
+    -webkit-text-stroke: 1px var(--text-color);
+  }
+}
+
+/* === Фильтры для картинок (ТЗ Шаг 6) === */
+.card__image_filter-sepia { filter: sepia(1); }
+.card__image_filter-blur { filter: blur(2px); }
+.card__image_filter-grayscale { filter: grayscale(1); }
+.card__image_filter-invert { filter: invert(0.8); }
+.card__image_filter-hue { filter: hue-rotate(90deg); }
+.card__image_filter-brightness { filter: brightness(0.7); }
+/* Множественный фильтр */
+.card__image_filter-contrast { filter: contrast(1.5) saturate(2) sepia(0.3); }
+.card__image_filter-multiple { filter: hue-rotate(45deg) brightness(1.2) contrast(0.8); }
+
+/* === Блок с кнопками === */
+.card__buttons {
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  gap: 10px;
+  margin-block-start: 10px;
+}
+
+.card__icon-button {
+  background: transparent;
+  border: 2px solid transparent;
+  padding: 0;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 38px;
+  width: 38px;
+}
+
+/* === Базовая кнопка === */
+.button {
+  background-color: var(--card-bg-color);
+  border: 2px solid var(--text-color);
+  padding: 8px 20px;
+  cursor: pointer;
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+}
+
+.button__text {
+  font-family: var(--main-font);
+  font-size: 16px;
+  font-weight: var(--font-weight-bold);
+  color: var(--text-color);
+  position: relative;
+  z-index: 2;
+}
+
+.button__icon {
+  position: relative;
+  z-index: 2;
+  color: var(--text-color);
+}
+
+/* === Кнопка "Сохранить" внизу страницы === */
+.save-button {
+  margin: 0 auto clamp(3rem, 5vw, 5rem) auto;
+}
+
+/* === Модальное окно (ТЗ Шаг 4) === */
+.dialog {
+  display: none;
+  width: clamp(300px, 80vw, 500px);
+  border: 2px solid var(--text-color);
+  background-color: var(--card-bg-color);
+  padding: 20px;
+}
+
+.dialog[open] {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+
+.dialog::backdrop {
+  background-color: rgba(0, 0, 0, 0.75);
+}
+
+.dialog__button-ok {
+  width: 100%;
+  margin-top: 10px;
+}
+
+/* === Адаптив для мобилок (ТЗ Шаг 5) === */
+@media (width <= 375px) {
+  .card__buttons {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  
+  .card__like-button {
+    width: 100%;
+  }
+  
+  .save-button {
+    width: 100%;
+    flex-direction: column;
+    padding: 15px;
+  }
 }

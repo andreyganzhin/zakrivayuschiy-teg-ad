@@ -3,7 +3,15 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    
+    <!-- Фавиконки (проверьте пути в своей папке) -->
+    <link rel="icon" href="./images/favicon.ico" sizes="32x32" />
+    <link rel="icon" href="./images/icon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="./images/apple-touch-icon.png" />
+    
     <title>Закрывающий тег</title>
+    
+    <!-- Подключение стилей строго по порядку -->
     <link rel="stylesheet" href="./fonts/fonts.css" />
     <link rel="stylesheet" href="./styles/variables.css" />
     <link rel="stylesheet" href="./styles/globals.css" />
@@ -11,8 +19,282 @@
     <link rel="stylesheet" href="./styles/animations.css" />
   </head>
   <body class="page">
-    <header class="header"></header>
-    <main></main>
+    
+    <!-- ШАПКА -->
+    <header class="header">
+      <h1 class="header__title">
+        &lt;/ЗАКРЫВАЮЩИЙ&gt;<br />
+        &lt;ТЕГ&gt;
+      </h1>
+    </header>
+
+    <!-- ОСНОВНОЙ КОНТЕНТ -->
+    <main class="main">
+      <section class="cards">
+        
+        <!-- КАРТОЧКА 1 -->
+        <article class="card">
+          <div class="card__image-wrapper">
+            <img src="./images/image-1.png" alt="Начало пути" class="card__image card__image_filter-sepia" />
+            <div class="card__label">
+              <span class="card__label-text">Начало</span>
+            </div>
+          </div>
+          <h2 class="card__title">Фритрен и нулевой спринт: Подготовка к работе</h2>
+          <p class="card__text">Это было самое начало пути. На этом этапе важно было проникнуться основами и настроиться на учебу. И, возможно, подумать, как новые знания могут повлиять на ваше будущее.</p>
+          <p class="card__text">Место для ваших воспоминаний о начале обучения.</p>
+          <div class="card__buttons">
+            <button class="card__icon-button" aria-label="Поставить лайк">
+              <!-- ИНЛАЙНОВОЕ СЕРДЦЕ -->
+              <svg class="like-icon" viewBox="0 0 40 40" xmlns="http://www.w3.org/2000/svg">
+                <g class="heart">
+                  <path class="contour" fill="var(--contour-color)" stroke="var(--contour-color)" stroke-width="2" d="M20 35 L6 21 C2 17 2 10 7 6 C12 2 18 5 20 9 C22 5 28 2 33 6 C38 10 38 17 34 21 Z"/>
+                  <path class="main-body" fill="transparent" d="M20 31 L9 20 C6 17 6 12 9 9 C12 6 17 8 20 12 C23 8 28 6 31 9 C34 12 34 17 31 20 Z"/>
+                  <path class="core" fill="transparent" d="M14 14 C14 12 16 11 18 13 C18 15 16 17 14 17 Z"/>
+                </g>
+                <g class="sparks" fill="var(--animation-fill-color)">
+                  <circle cx="10" cy="10" r="1.5" />
+                  <circle cx="30" cy="10" r="1.5" />
+                  <circle cx="6" cy="25" r="1.5" />
+                  <circle cx="34" cy="25" r="1.5" />
+                </g>
+              </svg>
+            </button>
+            <button class="card__like-button">
+              <span class="button__text">Like</span>
+            </button>
+          </div>
+        </article>
+
+        <!-- КАРТОЧКА 2 -->
+        <article class="card">
+          <div class="card__image-wrapper">
+            <img src="./images/image-2.png" alt="Верстка" class="card__image card__image_filter-blur" />
+            <div class="card__label"><span class="card__label-text">Верстка</span></div>
+          </div>
+          <h2 class="card__title">Модули CSS: Сложности и решения</h2>
+          <p class="card__text">Здесь я столкнулся с первыми трудностями. Гриды, флексы и позиционирование казались магией, но со временем всё разложилось по полочкам.</p>
+          <p class="card__text">Место для ваших воспоминаний о верстке.</p>
+          <div class="card__buttons">
+            <button class="card__icon-button" aria-label="Поставить лайк">
+              <!-- ТАКОЕ ЖЕ СЕРДЦЕ, КАК И В 1 КАРТОЧКЕ -->
+              <svg class="like-icon" viewBox="0 0 40 40" xmlns="http://www.w3.org/2000/svg">
+                <g class="heart">
+                  <path class="contour" fill="var(--contour-color)" stroke="var(--contour-color)" stroke-width="2" d="M20 35 L6 21 C2 17 2 10 7 6 C12 2 18 5 20 9 C22 5 28 2 33 6 C38 10 38 17 34 21 Z"/>
+                  <path class="main-body" fill="transparent" d="M20 31 L9 20 C6 17 6 12 9 9 C12 6 17 8 20 12 C23 8 28 6 31 9 C34 12 34 17 31 20 Z"/>
+                  <path class="core" fill="transparent" d="M14 14 C14 12 16 11 18 13 C18 15 16 17 14 17 Z"/>
+                </g>
+                <g class="sparks" fill="var(--animation-fill-color)">
+                  <circle cx="10" cy="10" r="1.5" /><circle cx="30" cy="10" r="1.5" /><circle cx="6" cy="25" r="1.5" /><circle cx="34" cy="25" r="1.5" />
+                </g>
+              </svg>
+            </button>
+            <button class="card__like-button"><span class="button__text">Like</span></button>
+          </div>
+        </article>
+
+        <!-- КАРТОЧКА 3 -->
+        <article class="card">
+          <div class="card__image-wrapper">
+            <img src="./images/image-3.png" alt="Адаптив" class="card__image card__image_filter-grayscale" />
+            <div class="card__label"><span class="card__label-text">Адаптив</span></div>
+          </div>
+          <h2 class="card__title">Адаптивность: Резиновая верстка</h2>
+          <p class="card__text">Научился делать сайты, которые выглядят круто на любых экранах. Медиазапросы и относительные единицы измерения стали моими лучшими друзьями.</p>
+          <p class="card__text">Место для ваших воспоминаний об адаптиве.</p>
+          <div class="card__buttons">
+            <button class="card__icon-button" aria-label="Поставить лайк">
+              <svg class="like-icon" viewBox="0 0 40 40" xmlns="http://www.w3.org/2000/svg">
+                <g class="heart">
+                  <path class="contour" fill="var(--contour-color)" stroke="var(--contour-color)" stroke-width="2" d="M20 35 L6 21 C2 17 2 10 7 6 C12 2 18 5 20 9 C22 5 28 2 33 6 C38 10 38 17 34 21 Z"/>
+                  <path class="main-body" fill="transparent" d="M20 31 L9 20 C6 17 6 12 9 9 C12 6 17 8 20 12 C23 8 28 6 31 9 C34 12 34 17 31 20 Z"/>
+                  <path class="core" fill="transparent" d="M14 14 C14 12 16 11 18 13 C18 15 16 17 14 17 Z"/>
+                </g>
+                <g class="sparks" fill="var(--animation-fill-color)">
+                  <circle cx="10" cy="10" r="1.5" /><circle cx="30" cy="10" r="1.5" /><circle cx="6" cy="25" r="1.5" /><circle cx="34" cy="25" r="1.5" />
+                </g>
+              </svg>
+            </button>
+            <button class="card__like-button"><span class="button__text">Like</span></button>
+          </div>
+        </article>
+
+        <!-- КАРТОЧКА 4 -->
+        <article class="card">
+          <div class="card__image-wrapper">
+            <img src="./images/image-4.png" alt="Шрифты" class="card__image card__image_filter-invert" />
+            <div class="card__label"><span class="card__label-text">Шрифты</span></div>
+          </div>
+          <h2 class="card__title">Работа с типографикой и вариативными шрифтами</h2>
+          <p class="card__text">Подключение шрифтов, настройка начертаний и работа с вариативными шрифтами через font-variation-settings. Это было интересно!</p>
+          <p class="card__text">Место для ваших воспоминаний о шрифтах.</p>
+          <div class="card__buttons">
+            <button class="card__icon-button" aria-label="Поставить лайк">
+              <svg class="like-icon" viewBox="0 0 40 40" xmlns="http://www.w3.org/2000/svg">
+                <g class="heart">
+                  <path class="contour" fill="var(--contour-color)" stroke="var(--contour-color)" stroke-width="2" d="M20 35 L6 21 C2 17 2 10 7 6 C12 2 18 5 20 9 C22 5 28 2 33 6 C38 10 38 17 34 21 Z"/>
+                  <path class="main-body" fill="transparent" d="M20 31 L9 20 C6 17 6 12 9 9 C12 6 17 8 20 12 C23 8 28 6 31 9 C34 12 34 17 31 20 Z"/>
+                  <path class="core" fill="transparent" d="M14 14 C14 12 16 11 18 13 C18 15 16 17 14 17 Z"/>
+                </g>
+                <g class="sparks" fill="var(--animation-fill-color)">
+                  <circle cx="10" cy="10" r="1.5" /><circle cx="30" cy="10" r="1.5" /><circle cx="6" cy="25" r="1.5" /><circle cx="34" cy="25" r="1.5" />
+                </g>
+              </svg>
+            </button>
+            <button class="card__like-button"><span class="button__text">Like</span></button>
+          </div>
+        </article>
+
+        <!-- КАРТОЧКА 5 -->
+        <article class="card">
+          <div class="card__image-wrapper">
+            <img src="./images/image-5.png" alt="Анимации" class="card__image card__image_filter-multiple" />
+            <div class="card__label"><span class="card__label-text">Анимации</span></div>
+          </div>
+          <h2 class="card__title">Ключевые кадры и плавные переходы</h2>
+          <p class="card__text">CSS-анимации и transition. Оживление интерфейса — это то, что делает сайт по-настоящему современным и удобным.</p>
+          <p class="card__text">Место для ваших воспоминаний об анимациях.</p>
+          <div class="card__buttons">
+            <button class="card__icon-button" aria-label="Поставить лайк">
+              <svg class="like-icon" viewBox="0 0 40 40" xmlns="http://www.w3.org/2000/svg">
+                <g class="heart">
+                  <path class="contour" fill="var(--contour-color)" stroke="var(--contour-color)" stroke-width="2" d="M20 35 L6 21 C2 17 2 10 7 6 C12 2 18 5 20 9 C22 5 28 2 33 6 C38 10 38 17 34 21 Z"/>
+                  <path class="main-body" fill="transparent" d="M20 31 L9 20 C6 17 6 12 9 9 C12 6 17 8 20 12 C23 8 28 6 31 9 C34 12 34 17 31 20 Z"/>
+                  <path class="core" fill="transparent" d="M14 14 C14 12 16 11 18 13 C18 15 16 17 14 17 Z"/>
+                </g>
+                <g class="sparks" fill="var(--animation-fill-color)">
+                  <circle cx="10" cy="10" r="1.5" /><circle cx="30" cy="10" r="1.5" /><circle cx="6" cy="25" r="1.5" /><circle cx="34" cy="25" r="1.5" />
+                </g>
+              </svg>
+            </button>
+            <button class="card__like-button"><span class="button__text">Like</span></button>
+          </div>
+        </article>
+
+        <!-- КАРТОЧКА 6 -->
+        <article class="card">
+          <div class="card__image-wrapper">
+            <img src="./images/image-6.png" alt="SVG" class="card__image card__image_filter-hue" />
+            <div class="card__label"><span class="card__label-text">SVG</span></div>
+          </div>
+          <h2 class="card__title">Векторная графика и иконки</h2>
+          <p class="card__text">Работа с SVG, инлайновые иконки и спрайты. Возможность менять цвет и анимировать векторные элементы открывает огромные возможности.</p>
+          <p class="card__text">Место для ваших воспоминаний о векторе.</p>
+          <div class="card__buttons">
+            <button class="card__icon-button" aria-label="Поставить лайк">
+              <svg class="like-icon" viewBox="0 0 40 40" xmlns="http://www.w3.org/2000/svg">
+                <g class="heart">
+                  <path class="contour" fill="var(--contour-color)" stroke="var(--contour-color)" stroke-width="2" d="M20 35 L6 21 C2 17 2 10 7 6 C12 2 18 5 20 9 C22 5 28 2 33 6 C38 10 38 17 34 21 Z"/>
+                  <path class="main-body" fill="transparent" d="M20 31 L9 20 C6 17 6 12 9 9 C12 6 17 8 20 12 C23 8 28 6 31 9 C34 12 34 17 31 20 Z"/>
+                  <path class="core" fill="transparent" d="M14 14 C14 12 16 11 18 13 C18 15 16 17 14 17 Z"/>
+                </g>
+                <g class="sparks" fill="var(--animation-fill-color)">
+                  <circle cx="10" cy="10" r="1.5" /><circle cx="30" cy="10" r="1.5" /><circle cx="6" cy="25" r="1.5" /><circle cx="34" cy="25" r="1.5" />
+                </g>
+              </svg>
+            </button>
+            <button class="card__like-button"><span class="button__text">Like</span></button>
+          </div>
+        </article>
+
+        <!-- КАРТОЧКА 7 -->
+        <article class="card">
+          <div class="card__image-wrapper">
+            <img src="./images/image-7.png" alt="Git" class="card__image card__image_filter-brightness" />
+            <div class="card__label"><span class="card__label-text">Git</span></div>
+          </div>
+          <h2 class="card__title">Git и GitHub: Контроль версий</h2>
+          <p class="card__text">Освоение команд Git, работа с ветками и публикация проектов на GitHub Pages. Теперь мои проекты доступны всему миру!</p>
+          <p class="card__text">Место для ваших воспоминаний о Git.</p>
+          <div class="card__buttons">
+            <button class="card__icon-button" aria-label="Поставить лайк">
+              <svg class="like-icon" viewBox="0 0 40 40" xmlns="http://www.w3.org/2000/svg">
+                <g class="heart">
+                  <path class="contour" fill="var(--contour-color)" stroke="var(--contour-color)" stroke-width="2" d="M20 35 L6 21 C2 17 2 10 7 6 C12 2 18 5 20 9 C22 5 28 2 33 6 C38 10 38 17 34 21 Z"/>
+                  <path class="main-body" fill="transparent" d="M20 31 L9 20 C6 17 6 12 9 9 C12 6 17 8 20 12 C23 8 28 6 31 9 C34 12 34 17 31 20 Z"/>
+                  <path class="core" fill="transparent" d="M14 14 C14 12 16 11 18 13 C18 15 16 17 14 17 Z"/>
+                </g>
+                <g class="sparks" fill="var(--animation-fill-color)">
+                  <circle cx="10" cy="10" r="1.5" /><circle cx="30" cy="10" r="1.5" /><circle cx="6" cy="25" r="1.5" /><circle cx="34" cy="25" r="1.5" />
+                </g>
+              </svg>
+            </button>
+            <button class="card__like-button"><span class="button__text">Like</span></button>
+          </div>
+        </article>
+
+        <!-- КАРТОЧКА 8 (ФИНАЛ) -->
+        <article class="card">
+          <div class="card__image-wrapper">
+            <img src="./images/image-8.png" alt="Финал" class="card__image card__image_filter-contrast" />
+            <div class="card__label"><span class="card__label-text">Финал</span></div>
+          </div>
+          <h2 class="card__title">Закрывающий тег: Подведение итогов</h2>
+          <p class="card__text">Это был долгий и сложный путь, но я справился! Теперь я умею верстать адаптивные, анимированные и красивые сайты.</p>
+          <p class="card__text">Место для ваших итоговых мыслей.</p>
+          <div class="card__buttons">
+            <button class="card__icon-button" aria-label="Поставить лайк">
+              <svg class="like-icon" viewBox="0 0 40 40" xmlns="http://www.w3.org/2000/svg">
+                <g class="heart">
+                  <path class="contour" fill="var(--contour-color)" stroke="var(--contour-color)" stroke-width="2" d="M20 35 L6 21 C2 17 2 10 7 6 C12 2 18 5 20 9 C22 5 28 2 33 6 C38 10 38 17 34 21 Z"/>
+                  <path class="main-body" fill="transparent" d="M20 31 L9 20 C6 17 6 12 9 9 C12 6 17 8 20 12 C23 8 28 6 31 9 C34 12 34 17 31 20 Z"/>
+                  <path class="core" fill="transparent" d="M14 14 C14 12 16 11 18 13 C18 15 16 17 14 17 Z"/>
+                </g>
+                <g class="sparks" fill="var(--animation-fill-color)">
+                  <circle cx="10" cy="10" r="1.5" /><circle cx="30" cy="10" r="1.5" /><circle cx="6" cy="25" r="1.5" /><circle cx="34" cy="25" r="1.5" />
+                </g>
+              </svg>
+            </button>
+            <button class="card__like-button"><span class="button__text">Like</span></button>
+          </div>
+        </article>
+
+      </section>
+
+      <!-- Кнопка "Сохранить на память" (внизу страницы) -->
+      <button class="button save-button" id="open-dialog">
+        <span class="button__text">Сохранить на память</span>
+        <svg class="button__icon" width="21" height="21">
+          <use href="#floppy-disk"></use>
+        </svg>
+      </button>
+    </main>
+
+    <!-- МОДАЛЬНОЕ ОКНО -->
+    <dialog class="dialog" id="modal-dialog">
+      <div class="dialog__content">
+        <div class="dialog__header">
+          <svg class="dialog__icon" width="24" height="24">
+            <use href="#floppy-disk"></use>
+          </svg>
+          <h2 class="dialog__title">Ура!</h2>
+        </div>
+        <p class="dialog__text">Вы сохранили это воспоминание. Оно останется с вами навсегда.</p>
+        <form method="dialog" class="dialog__form">
+          <button class="button dialog__button-ok">
+            <span class="button__text">ОК</span>
+          </button>
+        </form>
+      </div>
+    </dialog>
+
+    <!-- СКРЫТЫЕ SVG-СИМВОЛЫ (Дискета) -->
+    <svg style="display: none;" xmlns="http://www.w3.org/2000/svg">
+      <symbol id="floppy-disk" viewBox="0 0 24 24">
+        <path fill="currentColor" d="M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V7l-4-4zm-2 16H7v-6h10v6zm2-10H5V5h10v4z"/>
+      </symbol>
+    </svg>
+
+    <!-- Подключение скриптов -->
     <script src="./scripts/like.js"></script>
+    <script>
+      // Простой скрипт для открытия модального окна
+      const dialog = document.getElementById('modal-dialog');
+      const openBtn = document.getElementById('open-dialog');
+      
+      openBtn.addEventListener('click', () => {
+        dialog.showModal();
+      });
+    </script>
   </body>
 </html>
